@@ -1,0 +1,25 @@
+<div class="scan-page">
+    <h2>📷 اسکن بارکد</h2>
+
+    <!-- انتخاب حالت اسکن -->
+    <div class="mode-selector">
+        <label>
+            <input type="radio" name="scanMode" [(ngModel)]="scanMode" value="scanner" /> Scanner سخت‌افزاری
+        </label>
+        <label>
+            <input type="radio" name="scanMode" [(ngModel)]="scanMode" value="camera" /> دوربین
+        </label>
+    </div>
+
+    <!-- Video فقط وقتی حالت Camera انتخاب شده -->
+    <video #video *ngIf="scanMode==='camera'" class="scanner-frame" autoplay muted playsinline></video>
+
+    <div class="controls">
+        <button *ngIf="!scanning()" (click)="startScan()" class="btn-primary">شروع اسکن</button>
+        <button *ngIf="scanning()" (click)="stopScan()" class="btn-danger">توقف</button>
+    </div>
+
+    <div class="last-code" *ngIf="lastCode()">
+        آخرین بارکد: <strong>{{ lastCode() }}</strong>
+    </div>
+</div>

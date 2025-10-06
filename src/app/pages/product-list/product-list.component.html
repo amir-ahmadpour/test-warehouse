@@ -1,0 +1,21 @@
+<div class="page-container">
+    <header class="page-header">
+        <h2>📦 محصولات</h2>
+        <button class="btn-primary">➕ افزودن</button>
+    </header>
+
+
+    <div *ngIf="loading()" class="loading">در حال بارگذاری...</div>
+
+
+    <div *ngIf="!loading()" class="product-grid">
+        <div *ngFor="let p of products()" class="product-card animate-fade">
+            <div class="info">
+                <h3>{{ p.name }}</h3>
+                <p>📄 {{ p.barcode }}</p>
+                <p class="price">💰 {{ p.price | number:'1.0-0' }} تومان</p>
+            </div>
+            <button class="btn-outline">ویرایش</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+@import "tailwindcss";
+/* @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css'); */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent-color: #3b82f6;
+    --card-bg: #fff;
+    --bg-color: #f9fafb;
+}
+
+body {
+    margin: 0;
+    font-family: Vazir, sans-serif;
+    background: var(--bg-color);
+    color: #111;
+}
+
+button {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Responsive PDA-friendly layout */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    .product-card {
+        padding: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-outline,
+    .btn-danger {
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .page-container {
+        max-width: 1000px;
+        margin: auto;
+    }
+}
